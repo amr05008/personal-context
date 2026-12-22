@@ -13,3 +13,5 @@ drafts/
 .env.*
 sources/blogs
 .playwright-mcp/
+evals/cases/
+evals/out/

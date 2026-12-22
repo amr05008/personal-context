@@ -217,6 +217,32 @@ Another use of the same pattern: how you write at work (chat, group posts, code 
 
 To use it on a second machine, copy the file into that clone's `context/` by hand, or keep it anywhere and point the server and CLI at that folder with `PERSONAL_CONTEXT_DIR`.
 
+### Testing whether the context works
+
+`evals/voice_eval.py` checks whether your context files make drafts sound like you, using things you really sent. Put each one in `evals/cases/` (gitignored) as a Markdown file:
+
+```markdown
+---
+situation: Monthly product update email to the whole company.
+register: composed
+---
+
+Hey folks, ...the real text...
+```
+
+Then run:
+
+```bash
+python -m evals.voice_eval --reps 3
+```
+
+For each case a model reduces the real text to a neutral list of points, then drafts the message from those points once per arm (no context, `writing-style.md`, `work-voice.md`, both). A second model judges blind: it tries to pick the real message out of each real/draft pair, and it ranks the drafts by closeness to your voice. Results and every draft land in `evals/out/` (gitignored, because they contain your real writing).
+
+- Use cases the context files were **not** built from, or the test is leaked.
+- Test other files with `--arm name=file.md,other.md` (repeatable).
+- Models run through `claude -p` with tools, MCP servers, settings and skills off. Pick them with `--draft-model` and `--judge-model`.
+- A handful of cases gives a direction, not a measurement. Read the judge's reasons in `results.json`: they say what gives the drafts away.
+
 ### Re-running ingest
 
 If you add new blog posts or writing samples to `sources/blogs/`:
