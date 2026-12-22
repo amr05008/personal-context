@@ -77,3 +77,27 @@ def test_get_writing_style_missing(tmp_path):
     result = asyncio.run(mcp.call_tool("get_writing_style", {}))
     text = result.content[0].text
     assert "not found" in text
+
+
+def test_get_writing_style_appends_work_voice(tmp_path):
+    """A local work-voice.md is appended to the writing style."""
+    context_dir = tmp_path / "context"
+    context_dir.mkdir()
+    (context_dir / "writing-style.md").write_text("# Writing Style\nI write casually.")
+    (context_dir / "work-voice.md").write_text("# Work voice\nBurst typing.")
+
+    mcp = create_server(context_dir)
+
+    text = asyncio.run(mcp.call_tool("get_writing_style", {})).content[0].text
+    assert text.index("I write casually") < text.index("Burst typing")
+
+
+def test_context_dir_from_environment(tmp_path, monkeypatch):
+    """PERSONAL_CONTEXT_DIR sets the default context directory."""
+    (tmp_path / "writing-style.md").write_text("# Writing Style\nFrom env dir.")
+    monkeypatch.setenv("PERSONAL_CONTEXT_DIR", str(tmp_path))
+
+    mcp = create_server()
+
+    text = asyncio.run(mcp.call_tool("get_writing_style", {})).content[0].text
+    assert "From env dir" in text

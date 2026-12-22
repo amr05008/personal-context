@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-11-07
+last_updated: 2026-12-22
 source_refs:
   - blogs/what-it-costs-to-get-llms-to-produce-usable-work.md
   - blogs/fable-flagged-my-airbnb-camera-scan-as-a-cybersecurity-risk.md
@@ -65,8 +65,8 @@ Aaron writes in a **conversational, first-person voice** that reads like he's ta
 ### Blog posts (primary voice)
 The patterns above describe this mode. Narrative-driven, detailed, personal.
 
-### Work contexts (inferred from blog tone)
-Likely more structured but still direct. Uses data and customer feedback to make cases. Comfortable with slide decks and PRDs. "I had to win over hearts and minds" suggests persuasive but not aggressive.
+### Work contexts
+Work chat, group posts, code review and tickets have their own voice guide in a private file (`work-voice.md`, gitignored). `get_writing_style` appends it when the file is present; if it isn't, default to structured but direct, with data and customer feedback making the case.
 
 ### Advisory posts about work and career
 When the subject is his profession rather than a side project, a few extra moves show up:

@@ -1,5 +1,6 @@
 """FastMCP server for personal context."""
 
+import os
 from pathlib import Path
 
 from fastmcp import FastMCP
@@ -9,10 +10,15 @@ def create_server(context_dir: Path | None = None) -> FastMCP:
     """Create and configure the FastMCP server.
 
     Args:
-        context_dir: Path to context files. Defaults to ./context/
+        context_dir: Path to context files. Defaults to the
+            PERSONAL_CONTEXT_DIR environment variable, then ./context/
     """
     if context_dir is None:
-        context_dir = Path(__file__).parent / "context"
+        configured = os.environ.get("PERSONAL_CONTEXT_DIR")
+        if configured:
+            context_dir = Path(configured).expanduser()
+        else:
+            context_dir = Path(__file__).parent / "context"
 
     mcp = FastMCP("personal-context")
 
@@ -47,12 +53,18 @@ def create_server(context_dir: Path | None = None) -> FastMCP:
 
         Returns the full writing-style.md file which describes voice,
         tone, patterns, vocabulary, and annotated examples of how Aaron writes.
-        This is the most commonly needed context file.
+        This is the most commonly needed context file. When a local
+        work-voice.md exists (private, gitignored), it is appended: use it
+        for work chat, group posts, code review and tickets.
         """
         path = context_dir / "writing-style.md"
         if not path.exists():
             return "writing-style.md not found. Run the ingest script first."
-        return path.read_text()
+        text = path.read_text()
+        work_voice = context_dir / "work-voice.md"
+        if work_voice.is_file():
+            text = f"{text.rstrip()}\n\n---\n\n{work_voice.read_text()}"
+        return text
 
     return mcp
 

@@ -4,6 +4,7 @@ __pycache__/
 sources/private/
 context/private.md
 context/travel.md
+context/work-voice.md
 drafts/
 .pytest_cache/
 .DS_Store
