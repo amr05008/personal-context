@@ -224,7 +224,7 @@ A blog post, a LinkedIn post and a work chat reply are different voices. `get_wr
 
 The first file in each row must exist. The rest are optional, private and gitignored (plain files or symlinks), and are skipped when absent. Keep them out of a public repo: a precise description of how you write at work is an impersonation guide.
 
-From the CLI, name the files: `personal-context get writing-style linkedin-voice editorial-lessons --include-private`.
+From the CLI, name the files you have: `personal-context get writing-style linkedin-voice editorial-lessons --include-private`.
 
 ### Testing whether the context works
 

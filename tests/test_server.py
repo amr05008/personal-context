@@ -105,7 +105,10 @@ def test_get_writing_style_by_kind(tmp_path):
 def test_get_writing_style_rejects_unknown_kind(tmp_path):
     _guides(tmp_path)
 
-    with pytest.raises(Exception):
+    tools = asyncio.run(create_server(tmp_path).list_tools())
+    schema = next(t for t in tools if t.name == "get_writing_style").parameters
+    assert {"enum": ["blog", "linkedin", "work"], "type": "string"} in schema["properties"]["kind"]["anyOf"]
+    with pytest.raises(Exception, match="kind"):
         _style(tmp_path, kind="blog post about Manychat")
 
 
@@ -116,13 +119,18 @@ def test_get_writing_style_skips_missing_and_empty_guides(tmp_path):
     assert _style(tmp_path) == "GENERAL"
     assert _style(tmp_path, kind="blog") == "GENERAL"
     assert _style(tmp_path, kind="linkedin") == "GENERAL"
-    assert _style(tmp_path, kind="work") == "work-voice.md not found."
+    assert _style(tmp_path, kind="work").startswith("work-voice.md not found. Call again without kind")
 
 
 def test_get_writing_style_needs_the_base_guide(tmp_path):
     (tmp_path / "editorial-lessons.md").write_text("LESSONS")
+    (tmp_path / "work-voice.md").write_text(" \n")
 
-    assert _style(tmp_path, kind="blog") == "writing-style.md not found."
+    assert _style(tmp_path, kind="blog").startswith("writing-style.md not found.")
+    assert _style(tmp_path, kind="work").startswith("work-voice.md not found.")
+    (tmp_path / "writing-style.md").write_text("")
+    assert _style(tmp_path, kind="linkedin").startswith("writing-style.md not found.")
+    assert _style(tmp_path) == "writing-style.md not found."
 
 
 def test_context_dir_from_environment(tmp_path, monkeypatch):

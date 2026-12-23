@@ -67,10 +67,14 @@ def create_server(context_dir: Path | None = None) -> FastMCP:
 
         With no kind you get the general style, plus the work voice if present.
         """
-        first, *rest = (context_dir / name for name in STYLE_GUIDES[kind])
-        if not first.is_file():
-            return f"{first.name} not found."
-        guides = [path.read_text().strip() for path in (first, *rest) if path.is_file()]
+        names = STYLE_GUIDES[kind]
+        guides = [
+            path.read_text().strip() if path.is_file() else ""
+            for path in (context_dir / name for name in names)
+        ]
+        if not guides[0]:
+            hint = " Call again without kind for the general style." if kind else ""
+            return f"{names[0]} not found.{hint}"
         return "\n\n---\n\n".join(text for text in guides if text)
 
     return mcp
