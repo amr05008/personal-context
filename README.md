@@ -160,7 +160,7 @@ By default, Claude Code won't call MCP tools unless you ask. To have it pull you
 ```markdown
 ## Personal Context (MCP)
 
-When drafting any written content (emails, messages, docs, social posts, bios, etc.), call `get_writing_style` from the `personal-context` MCP server first to match my voice and tone. For tasks that benefit from broader context (introductions, project summaries, etc.), use `get_all_context` instead.
+When drafting any written content (emails, messages, docs, social posts, bios, etc.), call `get_writing_style` from the `personal-context` MCP server first to match my voice and tone, with `kind` set to `blog`, `linkedin` or `work` when one fits. For tasks that benefit from broader context (introductions, project summaries, etc.), use `get_all_context` instead.
 ```
 
 ### Test it
@@ -213,28 +213,18 @@ An example of the private-served-context pattern: a durable travel profile (home
 
 ### A voice guide per kind of writing
 
-How you write a blog post, a LinkedIn post and a work chat reply are different voices, and one file describing all of them blends them. `get_writing_style` takes a `kind` and returns only the guides that match:
+A blog post, a LinkedIn post and a work chat reply are different voices. `get_writing_style` takes a `kind` and returns only the guides that match:
 
-| Kind | Returns | Use for |
-|---|---|---|
-| (none) | `writing-style.md`, plus a list of the fuller guides present | anything else |
-| `blog` | `writing-style.md`, `editorial-lessons.md` | blog posts, long-form |
-| `linkedin` | `writing-style.md`, `linkedin-voice.md`, `editorial-lessons.md` | LinkedIn and other social posts |
-| `work` | `work-voice.md` | work chat, group posts, work email, code review, tickets |
+| Kind | Returns |
+|---|---|
+| (none) | `writing-style.md`, `work-voice.md` |
+| `blog` | `writing-style.md`, `editorial-lessons.md` |
+| `linkedin` | `writing-style.md`, `linkedin-voice.md`, `editorial-lessons.md` |
+| `work` | `work-voice.md` |
 
-Free text is matched to the nearest kind ("work chat reply", "LinkedIn post"). A guide that isn't on the machine is skipped, and a kind with no guide of its own falls back to `writing-style.md`.
+The first file in each row must exist. The rest are optional, private and gitignored (plain files or symlinks), and are skipped when absent. Keep them out of a public repo: a precise description of how you write at work is an impersonation guide.
 
-Everything but `writing-style.md` is optional and private: `work-voice.md`, `linkedin-voice.md` and `editorial-lessons.md` are gitignored, and each can be a plain file or a symlink to wherever you keep it. A precise description of how you write at work is an impersonation guide, and lessons from your own edits tend to quote drafts, so neither belongs in a public repo.
-
-From the CLI, private guides need the usual opt-in:
-
-```bash
-personal-context style                      # general style
-personal-context style work --include-private
-personal-context style "linkedin post" --include-private
-```
-
-On a machine where most writing is one kind (a work laptop), set `PERSONAL_CONTEXT_DEFAULT_KIND=work` and a call with no kind returns that guide. To use the guides on a second machine, copy the files into that clone's `context/` by hand, or keep them anywhere and point the server and CLI at that folder with `PERSONAL_CONTEXT_DIR`.
+From the CLI, name the files: `personal-context get writing-style linkedin-voice editorial-lessons --include-private`.
 
 ### Testing whether the context works
 
@@ -278,7 +268,7 @@ The server exposes:
 
 | Tool/Resource | What It Does |
 |--------------|-------------|
-| `get_writing_style(kind)` | Returns the style guides for what is being written (`blog`, `linkedin`, `work`); with no kind, the general writing-style.md |
+| `get_writing_style(kind)` | Returns the style guides for `blog`, `linkedin` or `work`; with no kind, writing-style.md plus a local work voice |
 | `get_all_context()` | Returns all context files as a dict (includes a local `private.md` if present) |
 | `context://{filename}` | Resource access to any individual file by name |
 

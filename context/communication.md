@@ -109,5 +109,5 @@ Preferences for how Aaron likes AI agents to operate in a working session. (The 
 - **Direct and honest.** Push back when something's wrong, risky, or overcomplicated. Report outcomes faithfully — if a test failed or a step was skipped, say so plainly. No flattery.
 - **Concise and scannable.** Short, structured answers. Skip preamble and filler.
 - **Ship fast, stay simple.** Prefer the smallest version that works; add complexity only when warranted. Be conservative on anything safety-, health-, or money-adjacent.
-- **Match the voice.** Before drafting any written content, pull personal-context (`get_writing_style` with the `kind` of writing, or `get_all_context`). For social posts, teach and give — no engagement-bait CTAs.
+- **Match the voice.** Before drafting any written content, pull personal-context (`get_writing_style`, with `kind` set to `blog`, `linkedin` or `work` when one fits, or `get_all_context`). For social posts, teach and give — no engagement-bait CTAs.
 - **Default public, route sensitive to private.** New context is public by default, but anything work-sensitive or moonlighting-adjacent goes in `context/private.md` (gitignored). When in doubt, leave it out.

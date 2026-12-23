@@ -2,10 +2,18 @@
 
 import os
 from pathlib import Path
+from typing import Literal
 
 from fastmcp import FastMCP
 
-from personal_context.style import writing_style
+# Which guides each kind of writing gets. The first must exist; the rest are
+# optional private files, skipped when absent or empty.
+STYLE_GUIDES = {
+    None: ("writing-style.md", "work-voice.md"),
+    "blog": ("writing-style.md", "editorial-lessons.md"),
+    "linkedin": ("writing-style.md", "linkedin-voice.md", "editorial-lessons.md"),
+    "work": ("work-voice.md",),
+}
 
 
 def create_server(context_dir: Path | None = None) -> FastMCP:
@@ -50,21 +58,20 @@ def create_server(context_dir: Path | None = None) -> FastMCP:
         return {f.name: f.read_text() for f in sorted(context_dir.glob("*.md"))}
 
     @mcp.tool
-    def get_writing_style(kind: str | None = None) -> str:
-        """Get Aaron's writing style for the kind of thing being written.
-
-        Pass `kind` whenever you know what you are drafting; the guides differ
-        a lot between kinds:
+    def get_writing_style(kind: Literal["blog", "linkedin", "work"] | None = None) -> str:
+        """Get Aaron's writing style. Pass the kind of writing when it is one of these:
 
         - "work": work chat, group posts, work email, code review, tickets
         - "linkedin": LinkedIn and other social posts
         - "blog": blog posts and other long-form writing
 
-        Free text such as "work chat reply" is matched to the nearest kind.
-        With no kind you get the general style and a list of the fuller
-        guides available on this machine.
+        With no kind you get the general style, plus the work voice if present.
         """
-        return writing_style(context_dir, kind)
+        first, *rest = (context_dir / name for name in STYLE_GUIDES[kind])
+        if not first.is_file():
+            return f"{first.name} not found."
+        guides = [path.read_text().strip() for path in (first, *rest) if path.is_file()]
+        return "\n\n---\n\n".join(text for text in guides if text)
 
     return mcp
 

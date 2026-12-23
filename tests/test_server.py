@@ -1,4 +1,6 @@
 import asyncio
+
+import pytest
 from pathlib import Path
 
 from server import create_server
@@ -84,42 +86,43 @@ def _style(context_dir, **arguments):
     return asyncio.run(mcp.call_tool("get_writing_style", arguments)).content[0].text
 
 
-def test_get_writing_style_by_kind(tmp_path):
-    """Each kind returns its own guides; private ones only when present."""
+def _guides(tmp_path):
     (tmp_path / "writing-style.md").write_text("GENERAL")
     (tmp_path / "work-voice.md").write_text("WORK")
     (tmp_path / "linkedin-voice.md").write_text("LINKEDIN")
     (tmp_path / "editorial-lessons.md").write_text("LESSONS")
 
-    work = _style(tmp_path, kind="work chat reply")
-    assert "WORK" in work and "GENERAL" not in work and "LESSONS" not in work
 
-    linkedin = _style(tmp_path, kind="LinkedIn post")
-    assert linkedin.index("GENERAL") < linkedin.index("LINKEDIN") < linkedin.index("LESSONS")
-    assert "WORK" not in linkedin
+def test_get_writing_style_by_kind(tmp_path):
+    _guides(tmp_path)
 
-    blog = _style(tmp_path, kind="blog")
-    assert "GENERAL" in blog and "LESSONS" in blog and "LINKEDIN" not in blog
-
-    general = _style(tmp_path)
-    assert "GENERAL" in general and "WORK" not in general
-    assert "fuller guides for: blog, linkedin, work" in general
+    assert _style(tmp_path) == "GENERAL\n\n---\n\nWORK"
+    assert _style(tmp_path, kind="work") == "WORK"
+    assert _style(tmp_path, kind="blog") == "GENERAL\n\n---\n\nLESSONS"
+    assert _style(tmp_path, kind="linkedin") == "GENERAL\n\n---\n\nLINKEDIN\n\n---\n\nLESSONS"
 
 
-def test_get_writing_style_kind_without_its_guide_falls_back(tmp_path):
+def test_get_writing_style_rejects_unknown_kind(tmp_path):
+    _guides(tmp_path)
+
+    with pytest.raises(Exception):
+        _style(tmp_path, kind="blog post about Manychat")
+
+
+def test_get_writing_style_skips_missing_and_empty_guides(tmp_path):
     (tmp_path / "writing-style.md").write_text("GENERAL")
+    (tmp_path / "editorial-lessons.md").write_text("  \n")
 
-    assert _style(tmp_path, kind="work").strip() == "GENERAL"
-    assert _style(tmp_path, kind="something else").strip() == "GENERAL"
+    assert _style(tmp_path) == "GENERAL"
+    assert _style(tmp_path, kind="blog") == "GENERAL"
+    assert _style(tmp_path, kind="linkedin") == "GENERAL"
+    assert _style(tmp_path, kind="work") == "work-voice.md not found."
 
 
-def test_default_kind_from_environment(tmp_path, monkeypatch):
-    (tmp_path / "writing-style.md").write_text("GENERAL")
-    (tmp_path / "work-voice.md").write_text("WORK")
-    monkeypatch.setenv("PERSONAL_CONTEXT_DEFAULT_KIND", "work")
+def test_get_writing_style_needs_the_base_guide(tmp_path):
+    (tmp_path / "editorial-lessons.md").write_text("LESSONS")
 
-    assert _style(tmp_path).strip() == "WORK"
-    assert "GENERAL" in _style(tmp_path, kind="blog")
+    assert _style(tmp_path, kind="blog") == "writing-style.md not found."
 
 
 def test_context_dir_from_environment(tmp_path, monkeypatch):
