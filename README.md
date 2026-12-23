@@ -287,13 +287,17 @@ personal-context/
 ├── sources/
 │   ├── blogs/         # Writing samples for ingest (GITIGNORED — symlink or copy)
 │   └── private/       # Private writing samples (GITIGNORED)
+├── evals/
+│   ├── voice_eval.py  # Blind check: do the context files make drafts sound like you?
+│   ├── cases/         # Real sent writing to test against (GITIGNORED)
+│   └── out/           # Run output (GITIGNORED)
 ├── scripts/
 │   └── ingest.py      # Bootstrap drafts from existing writing
 ├── drafts/            # Generated drafts from ingest (GITIGNORED)
 ├── personal_context/
 │   └── cli.py         # Local, standard-library CLI
-├── tests/             # Tests for CLI, ingest script, and server
-├── server.py          # FastMCP MCP server (unchanged interface)
+├── tests/             # Tests for CLI, ingest script, server, and eval
+├── server.py          # FastMCP MCP server
 ├── pyproject.toml
 └── README.md
 ```
