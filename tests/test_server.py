@@ -1,4 +1,6 @@
 import asyncio
+
+import pytest
 from pathlib import Path
 
 from server import create_server
@@ -79,17 +81,56 @@ def test_get_writing_style_missing(tmp_path):
     assert "not found" in text
 
 
-def test_get_writing_style_appends_work_voice(tmp_path):
-    """A local work-voice.md is appended to the writing style."""
-    context_dir = tmp_path / "context"
-    context_dir.mkdir()
-    (context_dir / "writing-style.md").write_text("# Writing Style\nI write casually.")
-    (context_dir / "work-voice.md").write_text("# Work voice\nBurst typing.")
-
+def _style(context_dir, **arguments):
     mcp = create_server(context_dir)
+    return asyncio.run(mcp.call_tool("get_writing_style", arguments)).content[0].text
 
-    text = asyncio.run(mcp.call_tool("get_writing_style", {})).content[0].text
-    assert text.index("I write casually") < text.index("Burst typing")
+
+def _guides(tmp_path):
+    (tmp_path / "writing-style.md").write_text("GENERAL")
+    (tmp_path / "work-voice.md").write_text("WORK")
+    (tmp_path / "linkedin-voice.md").write_text("LINKEDIN")
+    (tmp_path / "editorial-lessons.md").write_text("LESSONS")
+
+
+def test_get_writing_style_by_kind(tmp_path):
+    _guides(tmp_path)
+
+    assert _style(tmp_path) == "GENERAL\n\n---\n\nWORK"
+    assert _style(tmp_path, kind="work") == "WORK"
+    assert _style(tmp_path, kind="blog") == "GENERAL\n\n---\n\nLESSONS"
+    assert _style(tmp_path, kind="linkedin") == "GENERAL\n\n---\n\nLINKEDIN\n\n---\n\nLESSONS"
+
+
+def test_get_writing_style_rejects_unknown_kind(tmp_path):
+    _guides(tmp_path)
+
+    tools = asyncio.run(create_server(tmp_path).list_tools())
+    schema = next(t for t in tools if t.name == "get_writing_style").parameters
+    assert {"enum": ["blog", "linkedin", "work"], "type": "string"} in schema["properties"]["kind"]["anyOf"]
+    with pytest.raises(Exception, match="kind"):
+        _style(tmp_path, kind="blog post about Manychat")
+
+
+def test_get_writing_style_skips_missing_and_empty_guides(tmp_path):
+    (tmp_path / "writing-style.md").write_text("GENERAL")
+    (tmp_path / "editorial-lessons.md").write_text("  \n")
+
+    assert _style(tmp_path) == "GENERAL"
+    assert _style(tmp_path, kind="blog") == "GENERAL"
+    assert _style(tmp_path, kind="linkedin") == "GENERAL"
+    assert _style(tmp_path, kind="work").startswith("work-voice.md not found. Call again without kind")
+
+
+def test_get_writing_style_needs_the_base_guide(tmp_path):
+    (tmp_path / "editorial-lessons.md").write_text("LESSONS")
+    (tmp_path / "work-voice.md").write_text(" \n")
+
+    assert _style(tmp_path, kind="blog").startswith("writing-style.md not found.")
+    assert _style(tmp_path, kind="work").startswith("work-voice.md not found.")
+    (tmp_path / "writing-style.md").write_text("")
+    assert _style(tmp_path, kind="linkedin").startswith("writing-style.md not found.")
+    assert _style(tmp_path) == "writing-style.md not found."
 
 
 def test_context_dir_from_environment(tmp_path, monkeypatch):

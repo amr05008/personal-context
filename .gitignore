@@ -5,6 +5,8 @@ sources/private/
 context/private.md
 context/travel.md
 context/work-voice.md
+context/linkedin-voice.md
+context/editorial-lessons.md
 drafts/
 .pytest_cache/
 .DS_Store

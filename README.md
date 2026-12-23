@@ -160,7 +160,7 @@ By default, Claude Code won't call MCP tools unless you ask. To have it pull you
 ```markdown
 ## Personal Context (MCP)
 
-When drafting any written content (emails, messages, docs, social posts, bios, etc.), call `get_writing_style` from the `personal-context` MCP server first to match my voice and tone. For tasks that benefit from broader context (introductions, project summaries, etc.), use `get_all_context` instead.
+When drafting any written content (emails, messages, docs, social posts, bios, etc.), call `get_writing_style` from the `personal-context` MCP server first to match my voice and tone, with `kind` set to `blog`, `linkedin` or `work` when one fits. For tasks that benefit from broader context (introductions, project summaries, etc.), use `get_all_context` instead.
 ```
 
 ### Test it
@@ -211,11 +211,20 @@ Two things to know about this pattern:
 
 An example of the private-served-context pattern: a durable travel profile (home airport, airline status, hard rules, output contract) so an agent planning a trip never starts cold. See [`docs/travel.example.md`](docs/travel.example.md) for the shape with placeholder values. The real one lives at `context/travel.md` (gitignored); loyalty account numbers stay in a password manager — the file points at where they live, it never stores digits.
 
-### Work voice
+### A voice guide per kind of writing
 
-Another use of the same pattern: how you write at work (chat, group posts, code review, tickets) is a different voice from your blog, and a precise description of it is an impersonation guide, so it stays out of the public files. Put it in `context/work-voice.md` (gitignored, a plain file or a symlink). When that file exists, `get_writing_style()` appends it to `writing-style.md`, so drafting agents get both voices from the one call. From the CLI it is gated like any private file: `personal-context get writing-style work-voice --include-private`.
+A blog post, a LinkedIn post and a work chat reply are different voices. `get_writing_style` takes a `kind` and returns only the guides that match:
 
-To use it on a second machine, copy the file into that clone's `context/` by hand, or keep it anywhere and point the server and CLI at that folder with `PERSONAL_CONTEXT_DIR`.
+| Kind | Returns |
+|---|---|
+| (none) | `writing-style.md`, `work-voice.md` |
+| `blog` | `writing-style.md`, `editorial-lessons.md` |
+| `linkedin` | `writing-style.md`, `linkedin-voice.md`, `editorial-lessons.md` |
+| `work` | `work-voice.md` |
+
+The first file in each row must exist. The rest are optional, private and gitignored (plain files or symlinks), and are skipped when absent. Keep them out of a public repo: a precise description of how you write at work is an impersonation guide.
+
+From the CLI, name the files you have: `personal-context get writing-style linkedin-voice editorial-lessons --include-private`.
 
 ### Testing whether the context works
 
@@ -259,7 +268,7 @@ The server exposes:
 
 | Tool/Resource | What It Does |
 |--------------|-------------|
-| `get_writing_style()` | Returns your writing-style.md — the most commonly needed file — plus a local `work-voice.md` if present |
+| `get_writing_style(kind)` | Returns the style guides for `blog`, `linkedin` or `work`; with no kind, writing-style.md plus a local work voice |
 | `get_all_context()` | Returns all context files as a dict (includes a local `private.md` if present) |
 | `context://{filename}` | Resource access to any individual file by name |
 
@@ -270,7 +279,9 @@ personal-context/
 ├── context/           # Your curated context files (the product)
 │   ├── private.md     # Optional private served context (GITIGNORED)
 │   ├── travel.md      # Optional travel profile, may be a symlink (GITIGNORED)
-│   └── work-voice.md  # Optional work voice, appended to the writing style (GITIGNORED)
+│   ├── work-voice.md  # Optional work voice, served for kind=work (GITIGNORED)
+│   ├── linkedin-voice.md      # Optional LinkedIn voice (GITIGNORED)
+│   └── editorial-lessons.md   # Optional lessons from your own edits (GITIGNORED)
 ├── docs/
 │   └── travel.example.md  # Public placeholder example (kept OUT of context/)
 ├── sources/
@@ -302,7 +313,7 @@ This repo is designed to be public, but remember you are putting personal inform
 
 - **Path traversal protection.** The `get_context` resource handler validates that requested filenames resolve inside the `context/` directory. Traversal attempts like `../../etc/passwd` are rejected.
 - **Private sources are gitignored.** `sources/private/` is in `.gitignore` so work emails, Slack exports, etc. stay local. But be careful with `source_refs` in frontmatter — the filenames are committed even if the files aren't. Use opaque names like `work-email-1.md` instead of descriptive titles.
-- **Private served context is gitignored.** `context/private.md`, `context/travel.md` and `context/work-voice.md` are in `.gitignore` for curated context the MCP should serve locally but never commit (e.g. work-sensitive notes, travel preferences). They're the runtime-served counterpart to `sources/private/`. Keep placeholder examples of these files out of `context/` entirely — the server would serve them as real context.
+- **Private served context is gitignored.** `context/private.md`, `context/travel.md` and the per-kind voice guides (`work-voice.md`, `linkedin-voice.md`, `editorial-lessons.md`) are in `.gitignore` for curated context the MCP should serve locally but never commit (e.g. work-sensitive notes, travel preferences). They're the runtime-served counterpart to `sources/private/`. Keep placeholder examples of these files out of `context/` entirely — the server would serve them as real context.
 - **Account numbers never go in served context.** Loyalty programs, traveler numbers, and similar identifiers stay in a password manager; context files may point at where they live but never contain the digits. An agent doesn't need them to plan, and you do the booking yourself.
 - **Review your context files before committing.** These files are meant to be public, but watch for details you didn't intend to share: financial specifics, internal company information, health details, or anything useful for phishing. If in doubt, leave it out.
 - **`.env` is gitignored.** If you extend this with API keys, they won't be committed accidentally.

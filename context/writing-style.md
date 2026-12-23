@@ -66,7 +66,7 @@ Aaron writes in a **conversational, first-person voice** that reads like he's ta
 The patterns above describe this mode. Narrative-driven, detailed, personal.
 
 ### Work contexts
-Work chat, group posts, code review and tickets have their own voice guide in a private file (`work-voice.md`, gitignored). `get_writing_style` appends it when the file is present; if it isn't, default to structured but direct, with data and customer feedback making the case.
+Work chat, group posts, code review and tickets have their own voice guide in a private file (`work-voice.md`, gitignored). `get_writing_style(kind="work")` returns it when the file is present; if it isn't, default to structured but direct, with data and customer feedback making the case.
 
 ### Advisory posts about work and career
 When the subject is his profession rather than a side project, a few extra moves show up:

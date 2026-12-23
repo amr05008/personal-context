@@ -2,8 +2,18 @@
 
 import os
 from pathlib import Path
+from typing import Literal
 
 from fastmcp import FastMCP
+
+# Which guides each kind of writing gets. The first must exist; the rest are
+# optional private files, skipped when absent or empty.
+STYLE_GUIDES = {
+    None: ("writing-style.md", "work-voice.md"),
+    "blog": ("writing-style.md", "editorial-lessons.md"),
+    "linkedin": ("writing-style.md", "linkedin-voice.md", "editorial-lessons.md"),
+    "work": ("work-voice.md",),
+}
 
 
 def create_server(context_dir: Path | None = None) -> FastMCP:
@@ -48,23 +58,24 @@ def create_server(context_dir: Path | None = None) -> FastMCP:
         return {f.name: f.read_text() for f in sorted(context_dir.glob("*.md"))}
 
     @mcp.tool
-    def get_writing_style() -> str:
-        """Get Aaron's writing style context.
+    def get_writing_style(kind: Literal["blog", "linkedin", "work"] | None = None) -> str:
+        """Get Aaron's writing style. Pass the kind of writing when it is one of these:
 
-        Returns the full writing-style.md file which describes voice,
-        tone, patterns, vocabulary, and annotated examples of how Aaron writes.
-        This is the most commonly needed context file. When a local
-        work-voice.md exists (private, gitignored), it is appended: use it
-        for work chat, group posts, code review and tickets.
+        - "work": work chat, group posts, work email, code review, tickets
+        - "linkedin": LinkedIn and other social posts
+        - "blog": blog posts and other long-form writing
+
+        With no kind you get the general style, plus the work voice if present.
         """
-        path = context_dir / "writing-style.md"
-        if not path.exists():
-            return "writing-style.md not found. Run the ingest script first."
-        text = path.read_text()
-        work_voice = context_dir / "work-voice.md"
-        if work_voice.is_file():
-            text = f"{text.rstrip()}\n\n---\n\n{work_voice.read_text()}"
-        return text
+        names = STYLE_GUIDES[kind]
+        guides = [
+            path.read_text().strip() if path.is_file() else ""
+            for path in (context_dir / name for name in names)
+        ]
+        if not guides[0]:
+            hint = " Call again without kind for the general style." if kind else ""
+            return f"{names[0]} not found.{hint}"
+        return "\n\n---\n\n".join(text for text in guides if text)
 
     return mcp
 
