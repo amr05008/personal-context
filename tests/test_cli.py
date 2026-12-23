@@ -210,18 +210,3 @@ def test_invalid_combination_uses_stderr_and_nonzero_exit(context_dir, capsys):
     assert code == 2
     assert stdout == ""
     assert "not both" in stderr
-
-
-def test_style_gates_private_guides(context_dir, capsys):
-    (context_dir / "work-voice.md").write_text("WORK VOICE\n")
-
-    code, out, err = run_cli(capsys, "style", "--context-dir", str(context_dir))
-    assert code == 0 and "fuller guides for: work" in out and "WORK VOICE" not in out
-
-    code, out, err = run_cli(capsys, "style", "work", "--context-dir", str(context_dir))
-    assert code == 1 and "--include-private" in err and out == ""
-
-    code, out, err = run_cli(
-        capsys, "style", "work chat", "--include-private", "--context-dir", str(context_dir)
-    )
-    assert code == 0 and out == "WORK VOICE\n"

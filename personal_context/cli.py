@@ -8,8 +8,6 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
-from personal_context.style import style_files, writing_style
-
 PUBLIC_DOCUMENTS = (
     "identity.md",
     "writing-style.md",
@@ -85,22 +83,6 @@ def build_parser() -> argparse.ArgumentParser:
         "--include-private",
         action="store_true",
         help="allow other local .md files (and include them with --all)",
-    )
-
-    style_parser = subparsers.add_parser(
-        "style", help="print the writing-style guides for a kind of writing"
-    )
-    _add_context_dir_argument(style_parser)
-    style_parser.add_argument(
-        "kind",
-        nargs="?",
-        default=None,
-        help='what is being written, e.g. work, linkedin, blog, "work chat reply"',
-    )
-    style_parser.add_argument(
-        "--include-private",
-        action="store_true",
-        help="allow guides that are not among the six public documents",
     )
     return parser
 
@@ -206,18 +188,6 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> str:
         if not filenames:
             raise CLIError(f"no context documents found in {context_dir}")
         return "".join(f"{filename}\n" for filename in filenames)
-
-    if args.command == "style":
-        files = style_files(context_dir, args.kind)
-        private = [name for name in files if name not in PUBLIC_DOCUMENTS]
-        if private and not args.include_private:
-            raise CLIError(
-                f"this style includes a non-public guide ({private[0]}); "
-                "add --include-private"
-            )
-        if not files:
-            raise CLIError("context document not found: writing-style.md")
-        return writing_style(context_dir, args.kind)
 
     if args.all and args.names:
         parser.error("get accepts document names or --all, not both")
