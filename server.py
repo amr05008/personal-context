@@ -5,6 +5,8 @@ from pathlib import Path
 
 from fastmcp import FastMCP
 
+from personal_context.style import writing_style
+
 
 def create_server(context_dir: Path | None = None) -> FastMCP:
     """Create and configure the FastMCP server.
@@ -48,23 +50,21 @@ def create_server(context_dir: Path | None = None) -> FastMCP:
         return {f.name: f.read_text() for f in sorted(context_dir.glob("*.md"))}
 
     @mcp.tool
-    def get_writing_style() -> str:
-        """Get Aaron's writing style context.
+    def get_writing_style(kind: str | None = None) -> str:
+        """Get Aaron's writing style for the kind of thing being written.
 
-        Returns the full writing-style.md file which describes voice,
-        tone, patterns, vocabulary, and annotated examples of how Aaron writes.
-        This is the most commonly needed context file. When a local
-        work-voice.md exists (private, gitignored), it is appended: use it
-        for work chat, group posts, code review and tickets.
+        Pass `kind` whenever you know what you are drafting; the guides differ
+        a lot between kinds:
+
+        - "work": work chat, group posts, work email, code review, tickets
+        - "linkedin": LinkedIn and other social posts
+        - "blog": blog posts and other long-form writing
+
+        Free text such as "work chat reply" is matched to the nearest kind.
+        With no kind you get the general style and a list of the fuller
+        guides available on this machine.
         """
-        path = context_dir / "writing-style.md"
-        if not path.exists():
-            return "writing-style.md not found. Run the ingest script first."
-        text = path.read_text()
-        work_voice = context_dir / "work-voice.md"
-        if work_voice.is_file():
-            text = f"{text.rstrip()}\n\n---\n\n{work_voice.read_text()}"
-        return text
+        return writing_style(context_dir, kind)
 
     return mcp
 

@@ -79,17 +79,47 @@ def test_get_writing_style_missing(tmp_path):
     assert "not found" in text
 
 
-def test_get_writing_style_appends_work_voice(tmp_path):
-    """A local work-voice.md is appended to the writing style."""
-    context_dir = tmp_path / "context"
-    context_dir.mkdir()
-    (context_dir / "writing-style.md").write_text("# Writing Style\nI write casually.")
-    (context_dir / "work-voice.md").write_text("# Work voice\nBurst typing.")
-
+def _style(context_dir, **arguments):
     mcp = create_server(context_dir)
+    return asyncio.run(mcp.call_tool("get_writing_style", arguments)).content[0].text
 
-    text = asyncio.run(mcp.call_tool("get_writing_style", {})).content[0].text
-    assert text.index("I write casually") < text.index("Burst typing")
+
+def test_get_writing_style_by_kind(tmp_path):
+    """Each kind returns its own guides; private ones only when present."""
+    (tmp_path / "writing-style.md").write_text("GENERAL")
+    (tmp_path / "work-voice.md").write_text("WORK")
+    (tmp_path / "linkedin-voice.md").write_text("LINKEDIN")
+    (tmp_path / "editorial-lessons.md").write_text("LESSONS")
+
+    work = _style(tmp_path, kind="work chat reply")
+    assert "WORK" in work and "GENERAL" not in work and "LESSONS" not in work
+
+    linkedin = _style(tmp_path, kind="LinkedIn post")
+    assert linkedin.index("GENERAL") < linkedin.index("LINKEDIN") < linkedin.index("LESSONS")
+    assert "WORK" not in linkedin
+
+    blog = _style(tmp_path, kind="blog")
+    assert "GENERAL" in blog and "LESSONS" in blog and "LINKEDIN" not in blog
+
+    general = _style(tmp_path)
+    assert "GENERAL" in general and "WORK" not in general
+    assert "fuller guides for: blog, linkedin, work" in general
+
+
+def test_get_writing_style_kind_without_its_guide_falls_back(tmp_path):
+    (tmp_path / "writing-style.md").write_text("GENERAL")
+
+    assert _style(tmp_path, kind="work").strip() == "GENERAL"
+    assert _style(tmp_path, kind="something else").strip() == "GENERAL"
+
+
+def test_default_kind_from_environment(tmp_path, monkeypatch):
+    (tmp_path / "writing-style.md").write_text("GENERAL")
+    (tmp_path / "work-voice.md").write_text("WORK")
+    monkeypatch.setenv("PERSONAL_CONTEXT_DEFAULT_KIND", "work")
+
+    assert _style(tmp_path).strip() == "WORK"
+    assert "GENERAL" in _style(tmp_path, kind="blog")
 
 
 def test_context_dir_from_environment(tmp_path, monkeypatch):
