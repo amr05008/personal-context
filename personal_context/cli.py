@@ -15,6 +15,7 @@ PUBLIC_DOCUMENTS = (
     "expertise.md",
     "projects.md",
     "communication.md",
+    "working-with-agents.md",
 )
 ENV_CONTEXT_DIR = "PERSONAL_CONTEXT_DIR"
 DEFAULT_CONTEXT_DIR = Path(__file__).resolve().parent.parent / "context"
@@ -49,7 +50,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="personal-context",
         description="Read curated personal context from local Markdown files.",
         epilog=(
-            "Only the six curated public documents are shown by default. "
+            "Only the curated public documents are shown by default. "
             "Use --include-private explicitly to include other local .md files."
         ),
     )
@@ -77,7 +78,7 @@ def build_parser() -> argparse.ArgumentParser:
     get_parser.add_argument(
         "--all",
         action="store_true",
-        help="print all six curated public documents",
+        help="print all curated public documents",
     )
     get_parser.add_argument(
         "--include-private",

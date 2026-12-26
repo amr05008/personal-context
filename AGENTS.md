@@ -13,7 +13,8 @@ This repo is **public**. Read the public/private rule below before you write any
 | `context/expertise.md` | What he knows well |
 | `context/opinions.md` | Stances on the topics he writes about |
 | `context/writing-style.md` | Public voice guide, with annotated examples |
-| `context/communication.md` | How he writes at work, and how he wants agents to work with him |
+| `context/communication.md` | How he writes at work: Slack, email, planning documents |
+| `context/working-with-agents.md` | What agents may do without asking, how code gets merged, what done means |
 | `server.py` | FastMCP server: `get_writing_style(kind)`, `get_all_context()` |
 | `personal_context/cli.py` | The same files from a shell: `personal-context get <name>` |
 | `evals/voice_eval.py` | Blind check of whether a guide makes drafts sound like him |
