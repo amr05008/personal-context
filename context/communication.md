@@ -99,7 +99,4 @@ Further constraints on work-related content are in `private.md`.
 - Shared principles over shared process. Aligns on values, then works independently.
 - Uses CLAUDE.md and project documentation to maintain continuity across sessions.
 - Expects to "connect on Friday as a group to discuss" — uses written communication to set context before synchronous meetings.
-
-## How We Work Together (AI Agents)
-
-Moved to `working-with-agents.md`: what needs approval, how code gets merged, what done means, and working style.
+- How agents should work with him is in `working-with-agents.md`.

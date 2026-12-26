@@ -11,9 +11,10 @@ Reviewed the repo as an "operating manual for agents" heading into 2027. It was 
 ## Changes
 
 - `AGENTS.md`, `CLAUDE.md` - entry point: file map, public/private rule, update steps; `CLAUDE.md` imports it
-- `context/working-with-agents.md` - approvals table, merge flow, definition of done, machines and tools, brevity, lessons
+- `context/working-with-agents.md` - approvals table, definition of done, brevity, lessons
 - `context/communication.md` - agent section replaced with a pointer
-- `personal_context/cli.py`, `server.py`, `README.md` - seventh public document registered and documented
+- `personal_context/cli.py`, `server.py`, `README.md` - seventh public document registered and documented; `get --all` now skips absent public documents
+- `tests/test_cli.py` - test for that
 
 ## Decisions
 
@@ -21,11 +22,11 @@ Reviewed the repo as an "operating manual for agents" heading into 2027. It was 
 - **A separate file, not a section of `communication.md`.** One small file an agent can be pointed at from any machine. No new MCP tool: `get_all_context` and the CLI already serve it.
 - **Merging is "ask first" by default**, with a repo allowed to say otherwise, because the rule varies by repo.
 - **Agent GitHub account described, not named**, since this repo is public.
-- **Local model left unnamed.** It changes often. The terminal (Herdr) is named.
+- **No machine, tool or access inventory.** Useful to an attacker, little use to an agent; the file says only to assume nothing outside the repo exists.
 
 ## Notes
 
-- **Not done:** trimming `identity.md` (birth year, neighborhood, family, health and employer in one public file); refreshing the public work paragraph; `projects.md` and the other fact files are still as of 2026-11-07.
-- **History:** child-identifying details (scrubbed 2026-06-28) and internal employer quotes (scrubbed 2026-08-01) are still in public git history. Only a history rewrite removes them.
+- **Not done:** refreshing the public work paragraph; `projects.md` and the other fact files are still as of 2026-11-07.
+- **Review:** an adversarial review of the first draft cut the machine and access inventory from the new file, closed a hole where a pull request could grant itself permission to merge, and fixed `get --all` failing when a public document is absent.
 - **Cloud sessions:** to give one private context, attach the vault repo to it; do not move private files here.
 - `gh pr create` fails in cloud sessions (no GraphQL); use `gh api repos/<owner>/<repo>/pulls`.

@@ -196,12 +196,9 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> str:
         parser.error("get requires at least one document name or --all")
 
     if args.all:
-        filenames = list(PUBLIC_DOCUMENTS)
-        if args.include_private:
-            available = _available_documents(context_dir, include_private=True)
-            filenames.extend(
-                filename for filename in available if filename not in PUBLIC_DOCUMENTS
-            )
+        filenames = _available_documents(context_dir, args.include_private)
+        if not filenames:
+            raise CLIError(f"no context documents found in {context_dir}")
     else:
         filenames = [_normalize_name(name) for name in args.names]
         if not args.include_private:

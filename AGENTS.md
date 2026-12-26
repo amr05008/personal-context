@@ -25,9 +25,9 @@ To use the context rather than change it: read the files directly, or call the M
 
 ## Public and private
 
-- **This repo holds code and what Aaron has already published.** Nothing else gets committed.
+- **This repo holds code and context Aaron has chosen to make public.** Nothing else gets committed.
 - **Private context lives in his private vault repo**, not here. On his own machine it appears in `context/` as gitignored files or symlinks: `private.md`, `travel.md`, `work-voice.md`, `linkedin-voice.md`, `editorial-lessons.md`.
-- **Those files are often missing**, for example in a cloud session or a fresh clone. If one is missing, say so and carry on without it. Do not recreate it, guess its contents, or put a placeholder in `context/`: the server serves every `context/*.md` as real context. Examples belong in `docs/`.
+- **Those files are often missing**, for example in a cloud session or a fresh clone. If one is missing, say so and carry on without it; if it was a voice guide, say the draft was written without it. Do not recreate it, guess its contents, or put a placeholder in `context/`: the server serves every `context/*.md` as real context. Examples belong in `docs/`.
 - **Never commit:** work-internal information, quotes from private sources, anything that identifies his child, financial specifics, account or loyalty numbers. If you are unsure whether something is public, leave it out and ask.
 - **`source_refs` filenames are committed** even when the source is not. Give private sources opaque names such as `work-email-1.md`.
 - **Ask before adding a repo to `projects.md`.** Some public repos are left out on purpose.

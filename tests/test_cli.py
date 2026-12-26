@@ -76,6 +76,19 @@ def test_get_all_excludes_private_documents(context_dir, capsys):
     assert stderr == ""
 
 
+def test_get_all_skips_an_absent_public_document(context_dir, capsys):
+    context_dir.joinpath(PUBLIC_DOCUMENTS[-1]).unlink()
+
+    code, stdout, stderr = run_cli(
+        capsys, "--context-dir", str(context_dir), "get", "--all"
+    )
+
+    assert code == 0
+    assert stderr == ""
+    assert f"Content from {PUBLIC_DOCUMENTS[0]}." in stdout
+    assert PUBLIC_DOCUMENTS[-1] not in stdout
+
+
 def test_include_private_lists_and_gets_extra_documents(context_dir, capsys):
     code, stdout, stderr = run_cli(
         capsys,
