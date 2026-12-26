@@ -15,6 +15,7 @@ PUBLIC_DOCUMENTS = (
     "expertise.md",
     "projects.md",
     "communication.md",
+    "working-with-agents.md",
 )
 ENV_CONTEXT_DIR = "PERSONAL_CONTEXT_DIR"
 DEFAULT_CONTEXT_DIR = Path(__file__).resolve().parent.parent / "context"
@@ -49,7 +50,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="personal-context",
         description="Read curated personal context from local Markdown files.",
         epilog=(
-            "Only the six curated public documents are shown by default. "
+            "Only the curated public documents are shown by default. "
             "Use --include-private explicitly to include other local .md files."
         ),
     )
@@ -77,7 +78,7 @@ def build_parser() -> argparse.ArgumentParser:
     get_parser.add_argument(
         "--all",
         action="store_true",
-        help="print all six curated public documents",
+        help="print all curated public documents",
     )
     get_parser.add_argument(
         "--include-private",
@@ -195,12 +196,9 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> str:
         parser.error("get requires at least one document name or --all")
 
     if args.all:
-        filenames = list(PUBLIC_DOCUMENTS)
-        if args.include_private:
-            available = _available_documents(context_dir, include_private=True)
-            filenames.extend(
-                filename for filename in available if filename not in PUBLIC_DOCUMENTS
-            )
+        filenames = _available_documents(context_dir, args.include_private)
+        if not filenames:
+            raise CLIError(f"no context documents found in {context_dir}")
     else:
         filenames = [_normalize_name(name) for name in args.names]
         if not args.include_private:

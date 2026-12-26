@@ -37,7 +37,7 @@ def create_server(context_dir: Path | None = None) -> FastMCP:
         """Read a specific personal context file by name.
 
         Available files: identity.md, writing-style.md, opinions.md,
-        expertise.md, projects.md, communication.md
+        expertise.md, projects.md, communication.md, working-with-agents.md
         """
         path = (context_dir / filename).resolve()
         if not path.is_relative_to(context_dir.resolve()):
@@ -53,7 +53,7 @@ def create_server(context_dir: Path | None = None) -> FastMCP:
 
         Returns a dictionary mapping filename to file contents for all
         context markdown files (identity, writing-style, opinions,
-        expertise, projects, communication).
+        expertise, projects, communication, working-with-agents).
         """
         return {f.name: f.read_text() for f in sorted(context_dir.glob("*.md"))}
 

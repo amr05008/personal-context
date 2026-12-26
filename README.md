@@ -13,9 +13,9 @@ context/*.md  →  FastMCP server  →  MCP  →  Claude Code (or any MCP client
              ↘ personal-context CLI → Pi (or any shell-capable agent)
 ```
 
-You maintain 6 markdown files about yourself. The FastMCP server and local CLI read those same files directly. When you ask an LLM to write something, it can pull your context and match your voice.
+You maintain 7 markdown files about yourself. The FastMCP server and local CLI read those same files directly. When you ask an LLM to write something, it can pull your context and match your voice.
 
-### The 6 Context Files
+### The 7 Context Files
 
 | File | What It Captures |
 |------|-----------------|
@@ -25,6 +25,7 @@ You maintain 6 markdown files about yourself. The FastMCP server and local CLI r
 | `expertise.md` | Domains of deep knowledge |
 | `projects.md` | Current and notable past projects |
 | `communication.md` | How you communicate in different contexts (Slack, email, docs) |
+| `working-with-agents.md` | What agents may do without asking, how code gets merged, what done means |
 
 Each file has YAML frontmatter tracking `last_updated` and `source_refs` (which source materials informed the content).
 
@@ -64,7 +65,7 @@ personal-context get --all
 personal-context get --all --include-private
 ```
 
-`list` and `get --all` use only the six curated documents in the table above. Arbitrary extra files—including gitignored `private.md` and `travel.md`—are excluded unless `--include-private` is explicit. An explicitly named extra file is also gated, for example:
+`list` and `get --all` use only the seven curated documents in the table above. Arbitrary extra files—including gitignored `private.md` and `travel.md`—are excluded unless `--include-private` is explicit. An explicitly named extra file is also gated, for example:
 
 ```bash
 personal-context get private --include-private
@@ -105,7 +106,7 @@ The ingest script expects markdown files with YAML frontmatter containing `title
 
 ### Write your context files manually
 
-If you don't have existing writing to ingest, just create the 6 files in `context/` yourself. Use this template:
+If you don't have existing writing to ingest, just create the files in `context/` yourself. Use this template:
 
 ```markdown
 ---
@@ -161,6 +162,8 @@ By default, Claude Code won't call MCP tools unless you ask. To have it pull you
 ## Personal Context (MCP)
 
 When drafting any written content (emails, messages, docs, social posts, bios, etc.), call `get_writing_style` from the `personal-context` MCP server first to match my voice and tone, with `kind` set to `blog`, `linkedin` or `work` when one fits. For tasks that benefit from broader context (introductions, project summaries, etc.), use `get_all_context` instead.
+
+At the start of a working session, read `working-with-agents.md` from the same server (`context://working-with-agents.md`, or `personal-context get working-with-agents` from a shell) and follow it.
 ```
 
 ### Test it
@@ -200,7 +203,7 @@ Since `sources/private/` is gitignored, these files are device-specific — they
 
 `sources/private/` holds raw *source material* for ingest — it is **not** read by the MCP at runtime. If you have curated context that the MCP should serve but that must stay out of a public repo, put it in **`context/private.md`**, which is gitignored.
 
-The MCP server globs `context/*.md`, so **any** gitignored file you add there (e.g. `context/private.md`, `context/travel.md`) is returned by MCP's `get_all_context()` and served locally, preserving its existing behavior. The CLI is deliberately more conservative: `get --all` returns only the six public documents unless `--include-private` is supplied. Git never commits these extra files. Like `sources/private/`, they are device-specific — copy them manually (or symlink them from a private repo) if you run the MCP on another machine.
+The MCP server globs `context/*.md`, so **any** gitignored file you add there (e.g. `context/private.md`, `context/travel.md`) is returned by MCP's `get_all_context()` and served locally, preserving its existing behavior. The CLI is deliberately more conservative: `get --all` returns only the seven public documents unless `--include-private` is supplied. Git never commits these extra files. Like `sources/private/`, they are device-specific — copy them manually (or symlink them from a private repo) if you run the MCP on another machine.
 
 Two things to know about this pattern:
 
