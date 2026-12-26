@@ -35,7 +35,7 @@ Done is the task complete end to end: the change is live, not sitting in a branc
 ## Where he works with agents
 
 - **Personal machines:** several laptops and a Mac Mini.
-- **Dedicated agent machines:** a Raspberry Pi and an older MacBook, each running a standing agent session in a terminal.
+- **Dedicated agent machines:** a Raspberry Pi and an older MacBook, each running standing agent sessions in Herdr, a terminal workspace manager for coding agents.
 - **Work machine:** kept separate from everything personal. Personal private context does not go on it.
 - **Cloud sessions:** a newer experiment. They see only what is committed to the repos attached to them.
 - **Tools:** mostly command-line agents. Claude Code and Pi most often, plus Google's Antigravity, OpenAI's tools, OpenRouter for reaching many models, Jev for fast classification, and local models through Ollama.

@@ -21,7 +21,7 @@ Reviewed the repo as an "operating manual for agents" heading into 2027. It was 
 - **A separate file, not a section of `communication.md`.** One small file an agent can be pointed at from any machine. No new MCP tool: `get_all_context` and the CLI already serve it.
 - **Merging is "ask first" by default**, with a repo allowed to say otherwise, because the rule varies by repo.
 - **Agent GitHub account described, not named**, since this repo is public.
-- **Tool and machine details kept general.** The terminal and local model names were unclear in the voice transcript and will change anyway.
+- **Local model left unnamed.** It changes often. The terminal (Herdr) is named.
 
 ## Notes
 
