@@ -6,6 +6,14 @@ Inspired by [Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf555914
 
 More background on the why behind this project [here](https://aaronroy.com/giving-agents-personal-context/).
 
+## What's New (December 2026)
+
+- **A voice guide per kind of writing.** `get_writing_style(kind)` returns different guides for `blog`, `linkedin` and `work`, so a work chat reply stops sounding like a blog post. [Details](#a-voice-guide-per-kind-of-writing).
+- **Rules for agents, not just voice.** `AGENTS.md` is one entry point any agent can read, and `context/working-with-agents.md` says what agents may do without asking, how reviews and decisions should be reported, and what done means.
+- **A CLI for agents without MCP.** `personal-context get <name>` reads the same files from a shell. [Details](#local-cli).
+- **Every agent on a machine, set up once.** One instruction line per agent (Claude Code, Pi, Antigravity). [Details](#make-it-automatic).
+- **A way to test it.** A blind eval checks whether the context makes drafts sound like you. [Details](#testing-whether-the-context-works).
+
 ## How It Works
 
 ```
@@ -24,7 +32,7 @@ You maintain 7 markdown files about yourself. The FastMCP server and local CLI r
 | `opinions.md` | Stances on topics you write about |
 | `expertise.md` | Domains of deep knowledge |
 | `projects.md` | Current and notable past projects |
-| `communication.md` | How you communicate in different contexts (Slack, email, docs) |
+| `communication.md` | How you communicate: strategy and planning documents, speaking publicly about work, collaboration |
 | `working-with-agents.md` | What agents may do without asking, how code gets merged, what done means |
 
 Each file has YAML frontmatter tracking `last_updated` and `source_refs` (which source materials informed the content).
@@ -42,15 +50,14 @@ Each file has YAML frontmatter tracking `last_updated` and `source_refs` (which 
 ```bash
 git clone <this-repo> personal-context
 cd personal-context
-uv venv && source .venv/bin/activate
-uv pip install -e ".[dev]"
-```
-
-The editable install is intentional: the installed command always reads the live `context/` directory in this clone. With a synced uv project, it also runs naturally as:
-
-```bash
 uv sync --extra dev
 uv run personal-context list
+```
+
+The install is editable on purpose: the command always reads the live `context/` directory in this clone. To call `personal-context` from any directory (agents without MCP need this), link it onto your `PATH`:
+
+```bash
+ln -s "$PWD/.venv/bin/personal-context" ~/.local/bin/personal-context
 ```
 
 ### Local CLI
@@ -84,10 +91,6 @@ personal-context --context-dir /path/to/context get identity
 
 Precedence is `--context-dir`, then `PERSONAL_CONTEXT_DIR`, then this repository's `context/` directory.
 
-### Using with Pi
-
-A Pi skill can invoke `personal-context get ...` as a local shell command and pass the plain Markdown output to an agent. This change supplies only that portable CLI layer; a shared Pi/Claude skill can be added separately later.
-
 ### Bootstrap from existing writing (optional)
 
 If you have a folder of markdown blog posts or writing samples, the ingest script can generate draft context files:
@@ -106,7 +109,7 @@ The ingest script expects markdown files with YAML frontmatter containing `title
 
 ### Write your context files manually
 
-If you don't have existing writing to ingest, just create the files in `context/` yourself. Use this template:
+If you don't have existing writing to ingest, just create the files in `context/` yourself. Every file uses the same frontmatter. For the style guide, start from this template:
 
 ```markdown
 ---
@@ -130,7 +133,7 @@ A good approach: start a Claude Code session and ask it to interview you. Share 
 
 ### Connect to Claude Code
 
-The existing FastMCP setup remains available for Claude Code and other MCP clients. The MCP server runs **entirely locally** — Claude Code spawns it as a subprocess on your machine, and it just reads markdown files from disk. No data is sent to external services beyond the normal Claude API calls.
+The MCP server runs **entirely locally** — Claude Code spawns it as a subprocess on your machine, and it just reads markdown files from disk. No data is sent to external services beyond the normal Claude API calls.
 
 Register the server as a **user-scoped** MCP so it's available in every Claude Code session, regardless of which project you're working in:
 
@@ -138,25 +141,27 @@ Register the server as a **user-scoped** MCP so it's available in every Claude C
 claude mcp add --scope user personal-context -- /absolute/path/to/personal-context/.venv/bin/python /absolute/path/to/personal-context/server.py
 ```
 
-Restart Claude Code. The MCP tools will be available in every session.
+Restart Claude Code. `claude mcp list` should show `personal-context` as connected, and the tools are then available in every session.
 
 ### Setting up on another machine
 
 To use the same context on a work machine or second computer:
 
-1. Clone the repo: `git clone <your-fork> personal-context`
-2. Install: `cd personal-context && uv venv && source .venv/bin/activate && uv pip install -e .`
-3. Register the MCP server (update paths to match where you cloned it):
+1. **Clone and install.** `git clone <your-fork> personal-context && cd personal-context && uv sync`
+2. **Register the MCP server**, with the paths where you cloned it:
    ```bash
    claude mcp add --scope user personal-context -- /absolute/path/to/personal-context/.venv/bin/python /absolute/path/to/personal-context/server.py
    ```
-4. Restart Claude Code
+3. **Copy over only the private files that machine should have.** The clone brings the public files. Anything gitignored in `context/` (see [Private served context](#private-served-context)) stays behind unless you carry it. On a work machine I bring `work-voice.md` and nothing else: save it as a plain file at `context/work-voice.md`. The server serves every `.md` in `context/`, so a machine only shares what you put there.
+4. **Add the instruction line for each agent you use there** (next section), then restart Claude Code.
 
-That's it — same context files, same tools, works in any repo you open. If you keep your context files committed, `git pull` on either machine keeps them in sync.
+`git pull` keeps the public files in sync. A hand-copied private file does not update itself, so copy it again when it changes.
 
 ### Make it automatic
 
-By default, Claude Code won't call MCP tools unless you ask. To have it pull your context automatically when drafting written content, add a rule to your global `~/.claude/CLAUDE.md`:
+Agents won't read your context unless told to. Tell each one once, in its global instruction file, and it applies in every repo on that machine.
+
+**Claude Code** has the MCP tools. Add this to `~/.claude/CLAUDE.md`:
 
 ```markdown
 ## Personal Context (MCP)
@@ -165,6 +170,16 @@ When drafting any written content (emails, messages, docs, social posts, bios, e
 
 At the start of a working session, read `working-with-agents.md` from the same server (`context://working-with-agents.md`, or `personal-context get working-with-agents` from a shell) and follow it.
 ```
+
+**Agents without MCP** use the CLI or read the file. Add this to the agent's own global file (`~/.pi/agent/AGENTS.md` for Pi, `~/.gemini/GEMINI.md` for Antigravity):
+
+```markdown
+## Personal context
+
+At the start of a working session, read how I want agents to work with me and follow it: run `personal-context get working-with-agents`, or read `/absolute/path/to/personal-context/context/working-with-agents.md` directly.
+```
+
+To have one of them draft in your voice, point it at the guides the same way: `personal-context get writing-style`, or `personal-context get work-voice --include-private` for a private one.
 
 ### Test it
 
@@ -225,7 +240,9 @@ A blog post, a LinkedIn post and a work chat reply are different voices. `get_wr
 | `linkedin` | `writing-style.md`, `linkedin-voice.md`, `editorial-lessons.md` |
 | `work` | `work-voice.md` |
 
-The first file in each row must exist. The rest are optional, private and gitignored (plain files or symlinks), and are skipped when absent. Keep them out of a public repo: a precise description of how you write at work is an impersonation guide.
+Only `writing-style.md` is public. The other three are private and gitignored (plain files or symlinks), and are skipped when absent. Keep them out of a public repo: a precise description of how you write at work is an impersonation guide.
+
+The one exception to skipping is `work`: it has no public guide behind it, so on a machine without `work-voice.md` the tool says the file is missing and suggests calling again without a kind. A fresh clone therefore has no work voice until you add your own.
 
 From the CLI, name the files you have: `personal-context get writing-style linkedin-voice editorial-lessons --include-private`.
 
@@ -327,7 +344,7 @@ This repo is designed to be public, but remember you are putting personal inform
 
 ## Philosophy
 
-- **Start minimal.** 6 files was enough for me as a starting point. Add complexity only when you outgrow it.
+- **Start minimal.** A handful of files was enough for me as a starting point (it's seven now). Add complexity only when you outgrow it.
 - **Curate manually.** You know your voice better than any automated pipeline. The LLM can help draft, but you decide what stays.
 - **Iterate from use.** The best edits come from noticing when the LLM gets something wrong about your writing.
 - **Keep private things private.** The `sources/private/` directory exists so you can reference work writing without committing it.
