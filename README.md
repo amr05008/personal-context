@@ -33,7 +33,7 @@ You maintain 7 markdown files about yourself. The FastMCP server and local CLI r
 | `expertise.md` | Domains of deep knowledge |
 | `projects.md` | Current and notable past projects |
 | `communication.md` | How you communicate: strategy and planning documents, speaking publicly about work, collaboration |
-| `working-with-agents.md` | What agents may do without asking, how code gets merged, what done means |
+| `working-with-agents.md` | What agents may do without asking, how code gets merged, where things are written, what done means |
 
 Each file has YAML frontmatter tracking `last_updated` and `source_refs` (which source materials informed the content).
 

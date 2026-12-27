@@ -14,7 +14,7 @@ This repo is **public**. Read the public/private rule below before you write any
 | `context/opinions.md` | Stances on the topics he writes about |
 | `context/writing-style.md` | Public voice guide, with annotated examples |
 | `context/communication.md` | Strategy and planning documents, speaking publicly about work, collaboration |
-| `context/working-with-agents.md` | What agents may do without asking, how code gets merged, what done means |
+| `context/working-with-agents.md` | What agents may do without asking, how code gets merged, where things are written, what done means |
 | `server.py` | FastMCP server: `get_writing_style(kind)`, `get_all_context()` |
 | `personal_context/cli.py` | The same files from a shell: `personal-context get <name>` |
 | `evals/voice_eval.py` | Blind check of whether a guide makes drafts sound like him |
@@ -46,7 +46,7 @@ To use the context rather than change it: read the files directly, or call the M
 
 ## Session logs
 
-This repo keeps none. `.claude/sessions` is gitignored so one is never committed by accident.
+This repo keeps none, like every repo (see `context/working-with-agents.md`). `.claude/sessions` is gitignored so one is never committed by accident.
 
 - **A decision or lesson that should outlast the session goes in this file or `README.md`.**
 - **What changed, why, and what is left goes in the pull request description.**
