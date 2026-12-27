@@ -2,11 +2,7 @@
 last_updated: 2026-12-26
 source_refs:
   - blogs/what-i-look-for-in-product-managers-now.md
-  - private/work-email-1.md
-  - private/work-email-2.md
   - private/work-strategy-1.md
-  - private/work-product-update-1.md
-  - private/work-product-update-2.md
   - private/work-quarterly-plan-1.md
 ---
 
@@ -16,38 +12,9 @@ source_refs:
 
 Direct, conversational, specific. Uses real names, links, and concrete details rather than abstractions. Gets to the point but wraps it in enough context for the reader to follow.
 
-## Slack
+## Slack and Work Updates
 
-- Breaks messages into distinct, short messages rather than long paragraphs
-- Direct and action-oriented, leans heavily on bullet points
-- Prefers async. Uses threads and links to relevant docs
-- Will add examples from work Slack when available in private sources
-
-## Work Emails (Monthly Product Updates)
-
-Aaron writes regular monthly product update emails to the broader team. The pattern is consistent:
-
-**Structure:**
-- Opens with "Hey all," or "Hey folks," — casual, warm
-- Lead paragraph summarizes the month's big story (1-2 sentences). Early updates may be narrative-heavy; sets expectations that future updates will become more metric-driven as real numbers come in.
-- "What we're doing" section re-states the product vision in 2-3 sentences (consistent across updates so new readers can jump in)
-- "[Month] Updates" section with bolded sub-headers per initiative
-- Each initiative gets 2-4 bullet points with metrics and links
-- "What's happening this month" section previewing upcoming work
-- "How you can help" closing section — specific, actionable asks (introductions, naming feedback, etc.)
-- Closes with "Until next month, Aaron" (or omitted in early updates)
-
-**Tone:**
-- Authoritative but approachable. Writing as a product leader to peers, not a VP to reports.
-- Celebrates wins with data, not superlatives. States the actual metric against the goal it beat, rather than reaching for words like "amazing success."
-- Uses customer quotes and named accounts to ground abstract progress.
-- Links heavily — to changelogs, presentations, Jira, Google Docs.
-
-**Patterns:**
-- Numbers everywhere. Downloads, adoption rates, GMV, percentage changes.
-- Uses "thus far" regularly as a time marker.
-- Italicized sub-headers for initiative names within sections.
-- Ends with a call to action — an open invitation to reply in the team's channel, or a "How you can help" section with specific asks.
+How he writes in work chat and in weekly and monthly product updates is in the private work voice guide (`get_writing_style` with `kind` set to `work`).
 
 ## Strategic Communication (Product Ethos)
 
@@ -56,8 +23,8 @@ When communicating strategic direction or change, Aaron's style shifts:
 - Opens with historical context to ground the message — years of track record and cumulative customer outcomes, stated as concrete figures rather than adjectives.
 - Directly acknowledges uncomfortable truths, including past organizational missteps, in plain language rather than euphemism.
 - Sets clear principles, not just tasks. Three principles, each one sentence.
-- Uses Q&A format for anticipated concerns. Structures the doc as "questions we imagine you have" with direct answers.
-- Balances honesty about uncertainty ("It's an open question") with clarity about what IS decided.
+- Uses a Q&A section to answer anticipated concerns directly.
+- Balances honesty about uncertainty (naming what is still open) with clarity about what IS decided.
 - Uses bold themed titles for strategic pillars — short, memorable phrases, often a metaphor or a call back to fundamentals, rather than descriptive labels.
 
 ## Planning Documents (POAs, PRDs)
@@ -66,7 +33,7 @@ Creates detailed quarterly plans (POAs) and PRDs. Consistent structure:
 
 **Structure:**
 - Opens with an overview paragraph stating what the document covers and its draft status
-- "How we see this setting us up for success" section — connects quarterly work to a longer-term milestone (e.g. a beta ready ahead of a major company event)
+- A section that connects quarterly work to a longer-term milestone (e.g. a beta ready ahead of a major company event)
 - Numbered priorities with nested explanations — each priority gets a one-liner summary of what it means in practice
 - "Blockers / Dependencies" section with detailed nested bullets spelling out specific technical and organizational requirements
 - "Not in scope" section — explicitly calls out what's excluded and why
@@ -74,7 +41,7 @@ Creates detailed quarterly plans (POAs) and PRDs. Consistent structure:
 
 **Tone:**
 - More structured than updates, but still conversational. Uses "we" naturally.
-- Honest about uncertainty — "This is still very much in flux but it's a helpful baseline" and "This is interesting for us but may not end up being something we can accomplish."
+- Honest about uncertainty — says plainly when a plan is still in flux and when a goal may turn out to be out of reach.
 - Specific about technical requirements in blockers — lists exact capabilities needed rather than vague concerns.
 
 Also creates go-to-market plans. Uses data, customer quotes, and prototypes to make the case. Shares broadly across the company to align teams.
@@ -97,6 +64,6 @@ Further constraints on work-related content are in `private.md`.
 - Async over sync. "No meetings, just trying things and sharing what worked."
 - Clear ownership. Divides responsibilities explicitly on pair projects.
 - Shared principles over shared process. Aligns on values, then works independently.
-- Uses CLAUDE.md and project documentation to maintain continuity across sessions.
-- Expects to "connect on Friday as a group to discuss" — uses written communication to set context before synchronous meetings.
+- Uses CLAUDE.md, AGENTS.md and project documentation to maintain continuity across sessions.
+- Sends written context ahead of synchronous group discussions.
 - How agents should work with him is in `working-with-agents.md`.

@@ -1,7 +1,7 @@
 ---
 last_updated: 2026-12-26
 source_refs:
-  - .claude/sessions/2026-12-26-agents-entry-point-and-working-rules.md
+  - context/work-voice.md
 ---
 
 # Working With Agents
@@ -16,6 +16,12 @@ He values brevity above everything else. Agents are almost never concise enough 
 - Minimal, elegant solutions. Less is always more. Ship the smallest version that works.
 - Lead with a recommendation, not a menu. Don't re-litigate settled decisions.
 - Push back when something is wrong, risky or overcomplicated. Report failures plainly. No flattery.
+
+## Briefs, reviews and decisions
+
+- **His briefs.** He gives the goal, the context and what he needs, often with raw links. Read the links before answering. When he asks for questions and a plan, give those first and don't start building.
+- **Reviews.** Verdict first, then whether anything blocks. Split blocking from follow-up. Each finding gets file and line, a concrete failing case and the simplest fix. Say what you ran and what you didn't.
+- **Decisions that are his.** Say what is ruled out and why, number the options with the cost of each, and state your lean.
 
 ## What needs his approval
 
