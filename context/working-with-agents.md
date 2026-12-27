@@ -56,5 +56,6 @@ Done is end to end: the change is live where you are allowed to make it so, and 
 
 - Check public files against private sources before committing. Work-sensitive material goes in private context; when in doubt, leave it out.
 - Verify against the live source, not notes.
+- A checkout may hold another session's unfinished work. When a change in someone else's repo needs a branch, make it in a separate git worktree and leave the checkout's branch and files alone.
 - Test a stated preference against what he actually did.
 - Before drafting in his voice, read the style guide for that kind of writing (`get_writing_style` with `kind`).
