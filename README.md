@@ -54,10 +54,10 @@ uv sync --extra dev
 uv run personal-context list
 ```
 
-The install is editable on purpose: the command always reads the live `context/` directory in this clone. To call `personal-context` from any directory (agents without MCP need this), link it onto your `PATH`:
+The install is editable on purpose: the command always reads the live `context/` directory in this clone. To call `personal-context` from any directory (agents without MCP need this), link it into a directory on your `PATH` (here `~/.local/bin`):
 
 ```bash
-ln -s "$PWD/.venv/bin/personal-context" ~/.local/bin/personal-context
+mkdir -p ~/.local/bin && ln -sf "$PWD/.venv/bin/personal-context" ~/.local/bin/personal-context
 ```
 
 ### Local CLI
@@ -97,10 +97,10 @@ If you have a folder of markdown blog posts or writing samples, the ingest scrip
 
 ```bash
 # Copy or symlink your markdown files
-ln -s /path/to/your/blog/posts sources/blogs
+mkdir -p sources && ln -s /path/to/your/blog/posts sources/blogs
 
 # Generate drafts (--cutoff filters by date in frontmatter)
-python scripts/ingest.py sources/blogs/ --cutoff 2024-01-01 --output drafts
+uv run python scripts/ingest.py sources/blogs/ --cutoff 2024-01-01 --output drafts
 ```
 
 This creates draft files in `drafts/` with excerpts grouped by category. Review them, extract what's useful, and write your curated versions into `context/`.
@@ -147,7 +147,7 @@ Restart Claude Code. `claude mcp list` should show `personal-context` as connect
 
 To use the same context on a work machine or second computer:
 
-1. **Clone and install.** `git clone <your-fork> personal-context && cd personal-context && uv sync`
+1. **Clone and install.** `git clone <your-fork> personal-context && cd personal-context && uv sync`. If agents without MCP will use it there, also link the CLI onto your `PATH` as in [Setup](#setup).
 2. **Register the MCP server**, with the paths where you cloned it:
    ```bash
    claude mcp add --scope user personal-context -- /absolute/path/to/personal-context/.venv/bin/python /absolute/path/to/personal-context/server.py
@@ -262,13 +262,13 @@ Hey folks, ...the real text...
 Then run:
 
 ```bash
-python -m evals.voice_eval --reps 3
+uv run python -m evals.voice_eval --reps 3
 ```
 
 For each case a model reduces the real text to a neutral list of points, then drafts the message from those points once per arm (no context, `writing-style.md`, `work-voice.md`, both). A second model judges blind: it tries to pick the real message out of each real/draft pair, and it ranks the drafts by closeness to your voice. Results and every draft land in `evals/out/` (gitignored, because they contain your real writing).
 
 - Use cases the context files were **not** built from, or the test is leaked.
-- Test other files with `--arm name=file.md,other.md` (repeatable).
+- Test other files with `--arm name=file.md,other.md` (repeatable). The default arms need `work-voice.md`, so without one pass your own arms.
 - Models run through `claude -p` with tools, MCP servers, settings and skills off. Pick them with `--draft-model` and `--judge-model`.
 - A handful of cases gives a direction, not a measurement. Read the judge's reasons in `results.json`: they say what gives the drafts away.
 
@@ -277,7 +277,7 @@ For each case a model reduces the real text to a neutral list of points, then dr
 If you add new blog posts or writing samples to `sources/blogs/`:
 
 ```bash
-python scripts/ingest.py sources/blogs/ --cutoff 2024-01-01 --output drafts
+uv run python scripts/ingest.py sources/blogs/ --cutoff 2024-01-01 --output drafts
 ```
 
 This regenerates drafts (in `drafts/`, also gitignored). Review the new excerpts and fold anything useful into your context files.
@@ -328,7 +328,7 @@ personal-context/
 
 ```bash
 uv sync --extra dev      # or: pip install -e ".[dev]"
-python -m pytest -v
+uv run python -m pytest -v
 ```
 
 ## Security

@@ -23,7 +23,7 @@ When communicating strategic direction or change, Aaron's style shifts:
 - Opens with historical context to ground the message — years of track record and cumulative customer outcomes, stated as concrete figures rather than adjectives.
 - Directly acknowledges uncomfortable truths, including past organizational missteps, in plain language rather than euphemism.
 - Sets clear principles, not just tasks. Three principles, each one sentence.
-- Uses Q&A format for anticipated concerns. Structures the doc as "questions we imagine you have" with direct answers.
+- Uses a Q&A section to answer anticipated concerns directly.
 - Balances honesty about uncertainty (naming what is still open) with clarity about what IS decided.
 - Uses bold themed titles for strategic pillars — short, memorable phrases, often a metaphor or a call back to fundamentals, rather than descriptive labels.
 
@@ -33,7 +33,7 @@ Creates detailed quarterly plans (POAs) and PRDs. Consistent structure:
 
 **Structure:**
 - Opens with an overview paragraph stating what the document covers and its draft status
-- "How we see this setting us up for success" section — connects quarterly work to a longer-term milestone (e.g. a beta ready ahead of a major company event)
+- A section that connects quarterly work to a longer-term milestone (e.g. a beta ready ahead of a major company event)
 - Numbered priorities with nested explanations — each priority gets a one-liner summary of what it means in practice
 - "Blockers / Dependencies" section with detailed nested bullets spelling out specific technical and organizational requirements
 - "Not in scope" section — explicitly calls out what's excluded and why
@@ -65,5 +65,5 @@ Further constraints on work-related content are in `private.md`.
 - Clear ownership. Divides responsibilities explicitly on pair projects.
 - Shared principles over shared process. Aligns on values, then works independently.
 - Uses CLAUDE.md, AGENTS.md and project documentation to maintain continuity across sessions.
-- Expects to "connect on Friday as a group to discuss" — uses written communication to set context before synchronous meetings.
+- Sends written context ahead of synchronous group discussions.
 - How agents should work with him is in `working-with-agents.md`.

@@ -1,8 +1,7 @@
 ---
 last_updated: 2026-12-26
 source_refs:
-  - .claude/sessions/2026-12-26-agents-entry-point-and-working-rules.md
-  - private/work-voice.md
+  - context/work-voice.md
 ---
 
 # Working With Agents

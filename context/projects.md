@@ -42,7 +42,7 @@ An always-on agent that runs at home and that he messages from Discord, built on
 - Blog: aaronroy.com/go-get-yourself-a-personal-agent/
 
 ### Competitive Analysis Plugin
-A plugin that produces an evidence-graded teardown of a company or product. Approved in the OpenAI plugin marketplace in late 2026, about three months after he started on it. Free to use.
+A plugin that produces an evidence-graded teardown of a company or product. Live in the ChatGPT and Claude plugin directories since late 2026, about three months after he started on it. Free to use.
 
 ### Daily Briefing
 A Claude Code routine that delivers a personalized morning briefing — local weather with a cyclist's slant (wind conditions) layered with favorite RSS feeds. Runs as a Claude Code routine on Anthropic's cloud (created via the `/schedule` command), so it executes regardless of whether his computer is on — unlike Claude Cowork's Scheduled Tasks, which require the machine to stay active. Aaron taught a hands-on Manychat workshop on building these (six TAs, exercises following a prompt → sources → schedule → delivery pattern; later exercises layer in connectors like Slack).
@@ -53,7 +53,7 @@ A Claude Code routine that delivers a personalized morning briefing — local we
 Launched July 2026 at youtube.com/@aaron_wa. The AI-builder channel: hands-on how-to builds and tool tests — Claude Code, agents, MCPs, and new models, tried on real projects rather than reviewed from a changelog. The format: open by showing the finished thing working, and close on a give (a repo or writeup) rather than a subscribe ask or a comment prompt.
 
 ### Bike Channels (@aaron_wa_bikes)
-Started October 2026, same handle on YouTube (youtube.com/@aaron_wa_bikes), and Instagram (instagram.com/aaron_wa_bikes). Cycling kept separate from the AI work: low-effort, frequent POV clips — cyclocross practice and races, park laps, rides while traveling — as full videos plus Shorts/Reels, many with a ride-data overlay. Instagram is the everyday channel. Longer race reviews and wrap-ups go on aaronroy.com under the bikes and cyclocross categories. AI×cycling builds (like ride-overlay) stay on @aaron_wa because they're AI builds.
+Started October 2026, same handle on YouTube (youtube.com/@aaron_wa_bikes) and Instagram (instagram.com/aaron_wa_bikes). Cycling kept separate from the AI work: low-effort, frequent POV clips — cyclocross practice and races, park laps, rides while traveling — as full videos plus Shorts/Reels, many with a ride-data overlay. Instagram is the everyday channel. Longer race reviews and wrap-ups go on aaronroy.com under the bikes and cyclocross categories. AI×cycling builds (like ride-overlay) stay on @aaron_wa because they're AI builds.
 
 ### Ride Overlay
 A Claude Code skill that puts ride data (power, heart rate, speed) from a FIT file onto action-camera footage using HyperFrames (HeyGen's open-source HTML-to-MP4 renderer). Built to get more control over overlays than Insta360 Studio offers; the look can be changed by prompting (e.g. km/h → mph). It's how the overlays on his bike Shorts and Reels get made.
