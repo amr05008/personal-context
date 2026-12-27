@@ -38,7 +38,7 @@ Curated markdown files (identity, writing-style, opinions, expertise, projects, 
 - Blog: aaronroy.com/giving-agents-personal-context/
 
 ### Agent Skills
-Open-source Agent Skills-standard workflow skills for Claude Code, Pi, Antigravity, and other harnesses reading `~/.agents/skills/`: `grill` (adversarial pre-commit and cross-model PR review), `send-it` (per-chunk verify, secret and public-repo scan, commit, push, and PR), and `wrap-up` (end-of-session doc review, `AGENTS.md` pruning, and "Where we left off" rewrite).
+Open-source Agent Skills-standard workflow skills for Claude Code, Pi, Antigravity, and other Agent Skills harnesses: `grill` (adversarial pre-commit and cross-model PR review), `send-it` (per-chunk verify, secret and public-repo scan, commit, push, and PR), and `wrap-up` (end-of-session doc review, `AGENTS.md` pruning, and "Where we left off" rewrite).
 - Repo: github.com/amr05008/agent-skills
 
 ### Personal Agent
